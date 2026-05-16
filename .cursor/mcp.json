@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "pagila-support-mcp": {
+      "type": "stdio",
+      "command": "wsl",
+      "args": [
+        "-d",
+        "Ubuntu-24.04",
+        "-e",
+        "bash",
+        "-lc",
+        "cd \"$(wslpath -u '${workspaceFolder}')\" && set -a && [ -f .env ] && . ./.env; set +a && exec .venv/bin/python -m apps.pagila_support_mcp.main"
+      ],
+      "env": {
+        "DATABASE_URL": "postgresql+asyncpg://pagila:pagila@127.0.0.1:5432/pagila"
+      },
+      "envFile": "${workspaceFolder}/.env"
+    }
+  }
+}

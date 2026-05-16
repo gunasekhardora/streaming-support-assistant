@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "streaming-support-assistant"
+version = "0.1.0"
+description = "Pagila-backed multi-agent streaming and rental support API"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.6.0",
+    "sqlalchemy[asyncio]>=2.0.36",
+    "asyncpg>=0.30.0",
+    "alembic>=1.14.0",
+    "httpx>=0.28.0",
+    "openai>=1.57.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.25.0",
+    "ruff>=0.8.0",
+]
+mcp = ["mcp>=1.0.0"]
+otel = [
+    "opentelemetry-api>=1.22.0",
+    "opentelemetry-sdk>=1.22.0",
+    "opentelemetry-exporter-otlp-proto-grpc>=1.22.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["packages/streaming_support"]
+
+[tool.setuptools.package-data]
+streaming_support = ["kb/*.json"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["packages", "apps", "tests", "test_support"]
+
+[tool.ruff.lint.per-file-ignores]
+# Intentional broad except at boundaries (log or degrade, then continue or re-raise).
+"packages/streaming_support/streaming_support/tools/tool_logging.py" = ["BLE001"]
+"packages/streaming_support/streaming_support/orchestration/service.py" = ["BLE001"]
+"packages/streaming_support/streaming_support/api/routes/health.py" = ["BLE001"]
+"packages/streaming_support/streaming_support/telemetry.py" = ["BLE001"]
+"packages/streaming_support/streaming_support/mcp_app.py" = ["BLE001"]
+"docker/wait_for_db.py" = ["BLE001"]
+"scripts/e2e_live_conversations.py" = ["BLE001"]

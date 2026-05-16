@@ -1,0 +1,36 @@
+# Pagila + API. First boot: Postgres init scripts load Pagila; API runs Alembic then uvicorn.
+# Bootstrap: ./demo
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: pagila
+      POSTGRES_PASSWORD: pagila
+      POSTGRES_DB: pagila
+    ports:
+      - "5432:5432"
+    volumes:
+      - pagila_data:/var/lib/postgresql/data
+      - ./docker/postgres/00-create-postgres-role.sql:/docker-entrypoint-initdb.d/00-create-postgres-role.sql:ro
+      - ./scripts/pagila_sql/pagila-schema.sql:/docker-entrypoint-initdb.d/01-pagila-schema.sql:ro
+      - ./scripts/pagila_sql/pagila-data.sql:/docker-entrypoint-initdb.d/02-pagila-data.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pagila -d pagila"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://pagila:pagila@postgres:5432/pagila
+      MOCK_LLM: ${MOCK_LLM:-0}
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pagila_data:

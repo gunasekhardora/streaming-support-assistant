@@ -1,0 +1,22 @@
+{
+  "articles": [
+    {
+      "title": "Update your payment method",
+      "excerpt": "Go to Account > Billing > Payment methods to add or replace a card. Changes apply to the next billing cycle.",
+      "body": "Customers can update payment methods from Account settings under Billing. For security, partial card numbers are shown only after verification.",
+      "source": "kb://billing/payment-methods"
+    },
+    {
+      "title": "Streaming vs DVD rental",
+      "excerpt": "Streaming titles show a streaming availability flag in the catalog; DVD rentals use the classic rental flow.",
+      "body": "The platform distinguishes between streaming availability per title and physical inventory rentals tracked in rental history.",
+      "source": "kb://catalog/streaming-vs-rental"
+    },
+    {
+      "title": "Subscription renewal",
+      "excerpt": "Auto-renew can be managed in subscription settings. Cancellations may require agent verification for immediate termination.",
+      "body": "Renewal dates reflect the streaming_subscription table. Immediate cancellation requests are escalated for fraud and policy checks.",
+      "source": "kb://subscriptions/renewal"
+    }
+  ]
+}
